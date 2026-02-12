@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarvis Voice Assistant</title>
+
+<style>
+body {
+    background: black;
+    color: #00f2ff;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 100px;
+}
+
+h1 {
+    font-size: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    background: #00f2ff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#output {
+    margin-top: 30px;
+    font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🤖 Jarvis Assistant</h1>
+
+<button onclick="startRecognition()">🎤 Start Listening</button>
+
+<div id="output">Say something...</div>
+
+<script>
+const output = document.getElementById("output");
+
+function speak(text) {
+    const speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "en-US";
+    window.speechSynthesis.speak(speech);
+}
+
+function startRecognition() {
+    const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+    recognition.lang = "en-US";
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        output.innerHTML = "You said: " + command;
+        handleCommand(command);
+    };
+}
+
+function handleCommand(command) {
+
+    if(command.includes("hello")) {
+        speak("Hello sir, how can I help you?");
+    }
+
+    else if(command.includes("time")) {
+        const time = new Date().toLocaleTimeString();
+        speak("The current time is " + time);
+    }
+
+    else if(command.includes("date")) {
+        const date = new Date().toDateString();
+        speak("Today's date is " + date);
+    }
+
+    else if(command.includes("search")) {
+        let searchQuery = command.replace("search", "");
+        speak("Searching for " + searchQuery);
+        window.open("https://www.google.com/search?q=" + searchQuery);
+    }
+
+    else {
+        speak("Sorry sir, I did not understand that.");
+    }
+}
+</script>
+
+</body>
+</html>
